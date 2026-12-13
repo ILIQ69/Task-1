@@ -1,4 +1,4 @@
-const products = [
+/*const products = [
   {
     id: 1,
     title: "Потужноноутбук 16 Pro",
@@ -42,17 +42,26 @@ const products = [
     image: "https://i.pinimg.com/736x/af/8a/ea/af8aea4de1bcb579f371763d18538117.jpg",
   },
 ];
+*/
+let globalStoreProducts = [];
 
 let cart = [];
 const container = document.querySelector(".products-grid");
 
-function fetchProducts() {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      resolve(products);
-     //reject(new Error("Не вдалося підключитися до бази даних"));
-    }, 1500);
-  });
+async function fetchProducts() {
+  try {
+    const response = await fetch("https://fakestoreapi.com/products?limit=8");
+
+    if (!response.ok) {
+      throw new Error(`HTTP помилка: ${response.status}`);
+    }
+
+    const realProducts = await response.json();
+    return realProducts;
+  } catch (error) {
+    console.error("Помилка завантаження товарів:", error.message);
+    throw error;
+  }
 }
 
 function renderProducts(items) {
@@ -62,7 +71,7 @@ function renderProducts(items) {
         <article class="product-card">
           <img src="${product.image}" alt="${product.title}" class="product-img">
           <h3>${product.title}</h3>
-          <p class="price">${product.price} грн</p>
+          <p class="price">$${product.price}</p>
           <button class="btn btn-buy" data-id="${product.id}">Купити</button>
         </article>
       `
@@ -82,6 +91,7 @@ async function initShop() {
 
   try {
     const data = await fetchProducts();
+    globalStoreProducts = data;
     if (loader) {
       loader.classList.add("hidden");
     }
@@ -97,7 +107,7 @@ async function initShop() {
 container.addEventListener("click", (event) => {
   if (event.target.classList.contains("btn-buy")) {
     const productId = Number(event.target.dataset.id);
-    const selectedProduct = products.find((p) => p.id === productId);
+    const selectedProduct = globalStoreProducts.find((p) => p.id === productId);
     if (selectedProduct) {
       addToCart(selectedProduct);
     }
@@ -131,7 +141,7 @@ function updateUI() {
   renderCartItems();
 
   console.log("Поточний кошик:", cart);
-  console.log("Загальна сума:", calculateTotal(), "грн");
+  console.log("Загальна сума:", calculateTotal(), "$");
 }
 
 initShop();
@@ -172,7 +182,7 @@ function renderCartItems() {
           <div class="cart-item">
             <img src="${item.image}" alt="${item.title}" style="width: 50px; height: 50px; object-fit: cover;">
             <span>${item.title}</span>
-            <span>${item.price} грн × ${item.quantity}</span>
+            <span>$${item.price} × ${item.quantity}</span>
           </div>
         `
       )
