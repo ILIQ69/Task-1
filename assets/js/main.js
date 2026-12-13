@@ -130,16 +130,22 @@ function calculateTotal() {
   return cart.reduce((total, item) => total + item.price * item.quantity, 0);
 }
 
-function updateUI() {
-  const cartCounter = document.querySelector(".cart-counter");
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+function updateCartSummary() {
+  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+  const subtotalSum = calculateTotal();
 
-  if (cartCounter) {
-    cartCounter.textContent = totalItems;
-  }
+  const cartCounter = document.querySelector(".cart-counter");
+  const modalTotalElement = document.getElementById("cartTotalSum");
+
+  if (cartCounter) cartCounter.textContent = totalItems;
+  if (modalTotalElement) modalTotalElement.textContent = subtotalSum.toFixed(2);
 
   renderCartItems();
+  return subtotalSum;
+}
 
+function updateUI() {
+  updateCartSummary();
   console.log("Поточний кошик:", cart);
   console.log("Загальна сума:", calculateTotal(), "$");
 }
@@ -192,6 +198,103 @@ function renderCartItems() {
   cartTotalSum.textContent = calculateTotal();
 }
 
+const searchInput = document.getElementById("searchInput");
+const searchResultCount = document.getElementById("searchResultCount");
+
+const orderForm = document.getElementById("checkoutOrderForm");
+
+if (orderForm) {
+  orderForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(orderForm);
+    const rawName = String(formData.get("clientName") || "");
+    const rawPhone = String(formData.get("clientPhone") || "");
+    const rawEmail = String(formData.get("clientEmail") || "");
+    const rawPromo = String(formData.get("orderPromo") || "");
+
+    const cleanName = rawName.trim().replace(/\s+/g, " ");
+    const cleanPhone = rawPhone.replaceAll(/[\s\(\)\-]/g, "");
+    const cleanEmail = rawEmail.trim().toLowerCase();
+    const cleanPromo = rawPromo.trim().toUpperCase();
+
+    if (!validateCheckoutForm(cleanName, cleanPhone, cleanEmail)) {
+      return;
+    }
+
+    completeCheckoutProcess(cleanName, cleanPhone, cleanEmail, cleanPromo);
+  });
+}
+
+function validateCheckoutForm(name, phone, email) {
+  let isValid = true;
+
+  document.getElementById("nameError").textContent = "";
+  document.getElementById("phoneError").textContent = "";
+  document.getElementById("emailError").textContent = "";
+
+  const words = name.split(" ").filter(Boolean);
+  if (words.length < 2 || name.length < 5) {
+    document.getElementById("nameError").textContent =
+      "Введіть повне ім'я та прізвище (щонайменше 2 слова).";
+    isValid = false;
+  }
+
+  const phonePattern = /^\+?380\d{9}$/;
+  if (!phonePattern.test(phone)) {
+    document.getElementById("phoneError").textContent =
+      "Введіть коректний номер у форматі +380XXXXXXXXX.";
+    isValid = false;
+  }
+
+  const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  if (!emailPattern.test(email)) {
+    document.getElementById("emailError").textContent =
+      "Введіть дійсну поштову адресу (наприклад, user@mail.com).";
+    isValid = false;
+  }
+
+  return isValid;
+}
+
+function completeCheckoutProcess(name, phone, email, promo) {
+  if (cart.length === 0) {
+    alert("Ваш кошик порожній! Спочатку додайте товари до кошика.");
+    return;
+  }
+
+  const subtotal = calculateTotal();
+  const discountPercent = promo === "SALE10" ? 10 : 0;
+  const discountAmount = Number((subtotal * (discountPercent / 100)).toFixed(2));
+  const finalAmount = Number(Math.max(0, subtotal - discountAmount).toFixed(2));
+
+  const orderData = {
+    customer: { name, phone, email },
+    items: cart.map((item) => ({
+      id: item.id,
+      title: item.title,
+      quantity: item.quantity,
+      price: item.price,
+      cost: Number((item.price * item.quantity).toFixed(2)),
+    })),
+    promoCode: promo || null,
+    discountAmount,
+    totalToPay: finalAmount,
+    createdAt: new Date().toISOString(),
+  };
+
+  console.log("Замовлення сформовано (JSON Payload):", orderData);
+  alert(`Дякуємо, ${name}! Замовлення на суму $${finalAmount} успішно прийнято.`);
+
+  cart = [];
+  updateCartSummary();
+  orderForm.reset();
+
+  if (typeof closeCartModal === "function") {
+    closeCartModal();
+  }
+}
+
 const favoritesZone = document.getElementById("favoritesZone");
 
 container.addEventListener("dragstart", (event) => {
@@ -227,5 +330,22 @@ if (favoritesZone) {
     if (productId) {
       favoritesZone.innerHTML += `<div class="fav-item">Товар #${productId}</div>`;
     }
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (event) => {
+    const searchQuery = event.target.value.trim().toLowerCase();
+
+    const matchedProducts = globalStoreProducts.filter((product) =>
+      product.title.toLowerCase().includes(searchQuery)
+    );
+
+    if (searchResultCount) {
+      searchResultCount.textContent =
+        searchQuery.length > 0 ? `Знайдено товарів: ${matchedProducts.length}` : "";
+    }
+
+    renderProducts(matchedProducts);
   });
 }
