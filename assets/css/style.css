@@ -348,3 +348,30 @@ a:hover {
 .hidden {
   display: none !important;
 }
+
+.favorites-zone {
+  margin-top: 24px;
+  padding: 20px;
+  border: 2px dashed #9ca3af;
+  border-radius: 10px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.favorites-zone.drag-over {
+  background-color: #eff6ff;
+  border-color: var(--primary-color);
+}
+
+.product-card.dragging {
+  opacity: 0.5;
+}
+
+.fav-item {
+  display: inline-block;
+  margin: 6px;
+  padding: 6px 12px;
+  background-color: #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}

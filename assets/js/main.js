@@ -68,7 +68,7 @@ function renderProducts(items) {
   const htmlString = items
     .map(
       (product) => `
-        <article class="product-card">
+        <article class="product-card" draggable="true" data-id="${product.id}">
           <img src="${product.image}" alt="${product.title}" class="product-img">
           <h3>${product.title}</h3>
           <p class="price">$${product.price}</p>
@@ -190,4 +190,42 @@ function renderCartItems() {
   }
 
   cartTotalSum.textContent = calculateTotal();
+}
+
+const favoritesZone = document.getElementById("favoritesZone");
+
+container.addEventListener("dragstart", (event) => {
+  const card = event.target.closest(".product-card");
+  if (card) {
+    event.dataTransfer.setData("text/plain", card.dataset.id);
+    card.classList.add("dragging");
+  }
+});
+
+container.addEventListener("dragend", (event) => {
+  const card = event.target.closest(".product-card");
+  if (card) {
+    card.classList.remove("dragging");
+  }
+});
+
+if (favoritesZone) {
+  favoritesZone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    favoritesZone.classList.add("drag-over");
+  });
+
+  favoritesZone.addEventListener("dragleave", () => {
+    favoritesZone.classList.remove("drag-over");
+  });
+
+  favoritesZone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    favoritesZone.classList.remove("drag-over");
+
+    const productId = event.dataTransfer.getData("text/plain");
+    if (productId) {
+      favoritesZone.innerHTML += `<div class="fav-item">Товар #${productId}</div>`;
+    }
+  });
 }
