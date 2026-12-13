@@ -50,7 +50,6 @@ function fetchProducts() {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       resolve(products);
-      // Для перевірки помилки можна тимчасово розкоментувати:
      //reject(new Error("Не вдалося підключитися до бази даних"));
     }, 1500);
   });
@@ -129,8 +128,56 @@ function updateUI() {
     cartCounter.textContent = totalItems;
   }
 
+  renderCartItems();
+
   console.log("Поточний кошик:", cart);
   console.log("Загальна сума:", calculateTotal(), "грн");
 }
 
 initShop();
+
+const cartButton = document.querySelector(".btn-cart");
+const cartOverlay = document.getElementById("cartOverlay");
+const closeBtn = document.getElementById("closeCartBtn");
+
+function openCartModal(event) {
+  if (event) event.preventDefault();
+  cartOverlay.classList.remove("hidden");
+  renderCartItems();
+}
+
+function closeCartModal() {
+  cartOverlay.classList.add("hidden");
+}
+
+cartButton.addEventListener("click", openCartModal);
+closeBtn.addEventListener("click", closeCartModal);
+
+cartOverlay.addEventListener("click", (event) => {
+  if (event.target === cartOverlay) {
+    closeCartModal();
+  }
+});
+
+function renderCartItems() {
+  const cartItemsContainer = document.getElementById("cartItemsContainer");
+  const cartTotalSum = document.getElementById("cartTotalSum");
+
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = "<p>Кошик порожній.</p>";
+  } else {
+    cartItemsContainer.innerHTML = cart
+      .map(
+        (item) => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.title}" style="width: 50px; height: 50px; object-fit: cover;">
+            <span>${item.title}</span>
+            <span>${item.price} грн × ${item.quantity}</span>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  cartTotalSum.textContent = calculateTotal();
+}
