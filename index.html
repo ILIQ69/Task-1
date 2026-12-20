@@ -3,12 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PotuzhnoShop</title>
+    <title>PotuzhnoShop — ЛР №19</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
+    <!-- ЛР №19: стилі сторонніх UI-бібліотек через CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <!-- Власні стилі після CDN -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -17,9 +23,7 @@
             <h1>PotuzhnoShop</h1>
         </div>
         <button class="menu-toggle" aria-label="Відкрити меню">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-            </svg>
+            <i data-lucide="menu" class="ui-icon"></i>
         </button>
 
         <nav class="main-nav">
@@ -31,23 +35,13 @@
             </ul>
         </nav>
         <div class="user-actions">
-            <button id="themeToggleBtn" class="btn btn-theme" aria-label="Перемкнути тему">
-                <span class="theme-icon">🌙</span>
+            <button id="themeToggleBtn" class="btn btn-theme theme-toggle-btn" aria-label="Перемкнути тему">
+                <i data-lucide="moon" class="ui-icon theme-icon"></i>
                 <span class="theme-text">Темна тема</span>
             </button>
-            <a href="checkout.html" class="btn btn-primary btn-cart">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    width="24"
-                    height="24"
-                    class="size-6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
-                </svg>
-                Кошик (<span class="cart-counter">0</span>)
+            <a href="checkout.html" class="btn btn-primary btn-cart" id="openCartBtn">
+                <i data-lucide="shopping-cart" class="ui-icon"></i>
+                <span>Кошик (<span class="cart-counter">0</span>)</span>
             </a>
         </div>
     </header>
@@ -55,7 +49,6 @@
     <main class="page-layout">
         <aside class="sidebar">
             <h2>Потужні фільтри</h2>
-
             <div class="filter-group">
                 <h3>Категорії</h3>
                 <ul style="list-style: none; padding: 0;">
@@ -64,7 +57,6 @@
                     <li><label><input type="checkbox"> Навушники</label></li>
                 </ul>
             </div>
-
             <div class="filter-group" style="margin-top: 20px;">
                 <h4>Ціна</h4>
                 <input type="range" min="1000" max="100000" style="width: 100%;">
@@ -72,11 +64,49 @@
         </aside>
 
         <div class="content-area">
-            <section class="hero" style="margin-bottom: 40px;">
+            <section class="hero" style="margin-bottom: 32px;" data-aos="fade-up">
                 <div class="hero-content">
                     <h2>Твоя потужна техніка тут</h2>
                     <p>Найкращі потужні гаджети за потужними цінами</p>
                     <a href="#shop" class="btn">Каталог потужних товарів</a>
+                </div>
+            </section>
+
+            <!-- ЛР №19: промо-слайдер Swiper -->
+            <section class="promo-section" data-aos="fade-down">
+                <div class="section-header">
+                    <h2>Хіти продажів та акції</h2>
+                </div>
+                <div class="swiper promo-swiper" id="promoSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide promo-card">
+                            <span class="promo-badge">-15%</span>
+                            <h3>Ноутбуки для розробки</h3>
+                            <p>Швидкі SSD та гарантія 24 місяці.</p>
+                            <button type="button" class="btn btn-promo-buy" data-product-id="1">В кошик</button>
+                        </div>
+                        <div class="swiper-slide promo-card">
+                            <span class="promo-badge">ХІТ</span>
+                            <h3>Смартфони нового покоління</h3>
+                            <p>Топова продуктивність та камера.</p>
+                            <button type="button" class="btn btn-promo-buy" data-product-id="2">В кошик</button>
+                        </div>
+                        <div class="swiper-slide promo-card">
+                            <span class="promo-badge">NEW</span>
+                            <h3>Навушники ANC</h3>
+                            <p>До 40 годин автономної роботи.</p>
+                            <button type="button" class="btn btn-promo-buy" data-product-id="3">В кошик</button>
+                        </div>
+                        <div class="swiper-slide promo-card">
+                            <span class="promo-badge">0%</span>
+                            <h3>Робочі станції</h3>
+                            <p>Оформлюйте замовлення онлайн за кілька кліків.</p>
+                            <button type="button" class="btn btn-promo-buy" data-product-id="4">В кошик</button>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev" aria-label="Попередній слайд"></div>
+                    <div class="swiper-button-next" aria-label="Наступний слайд"></div>
                 </div>
             </section>
 
@@ -90,30 +120,23 @@
 
                 <div class="catalog-toolbar" style="margin: 20px 0;">
                     <div class="search-bar" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                        <input
-                            type="text"
-                            id="searchInput"
-                            placeholder="Пошук за назвою товару..."
-                            style="padding: 10px 12px; flex: 1 1 320px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;"
-                        >
-                        <select
-                            id="categoryFilter"
-                            aria-label="Фільтр за категорією"
-                            style="padding: 10px 12px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;"
-                        >
+                        <input type="text" id="searchInput" placeholder="Пошук за назвою товару..." style="padding: 10px 12px; flex: 1 1 320px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;">
+                        <select id="categoryFilter" aria-label="Фільтр за категорією" style="padding: 10px 12px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;">
                             <option value="all">Усі категорії</option>
                         </select>
-                        <select
-                            id="sortSelect"
-                            aria-label="Сортування товарів"
-                            style="padding: 10px 12px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;"
-                        >
+                        <select id="sortSelect" aria-label="Сортування товарів" style="padding: 10px 12px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;">
                             <option value="default">За замовчуванням</option>
                             <option value="price-asc">Ціна: від дешевших</option>
                             <option value="price-desc">Ціна: від дорожчих</option>
                         </select>
-                        <button type="button" id="resetFiltersBtn" class="btn">Скинути</button>
-                        <button type="button" id="shareCatalogBtn" class="btn">🔗 Поділитися</button>
+                        <button type="button" id="resetFiltersBtn" class="btn">
+                            <i data-lucide="trash-2" class="ui-icon"></i>
+                            <span>Скинути</span>
+                        </button>
+                        <button type="button" id="shareCatalogBtn" class="btn">
+                            <i data-lucide="share-2" class="ui-icon"></i>
+                            <span>Поділитися</span>
+                        </button>
                     </div>
                     <p id="searchResultCount" style="margin-top: 8px; color: #9ca3af; font-size: 14px;"></p>
                 </div>
@@ -121,6 +144,7 @@
                 <div class="products-grid"></div>
 
                 <div class="favorites-zone" id="favoritesZone">
+                    <i data-lucide="heart" class="ui-icon"></i>
                     <p>Перетягніть сюди товари в Улюблене</p>
                 </div>
             </section>
@@ -128,32 +152,6 @@
     </main>
 
     <footer style="padding: 40px 5%; margin-top: 40px; border-top: 1px solid var(--border-color);">
-        <section style="margin-bottom: 20px;">
-            <h3>Підпишіться на нашу розсилку</h3>
-            <form style="display: flex; gap: 10px; margin-top: 15px;">
-                <input type="email" placeholder="Ваш email" required style="padding: 10px; border: 1px solid #ccc; border-radius: 5px; flex-grow: 1; max-width: 300px;">
-                <button type="submit" class="btn">Підписатися</button>
-            </form>
-        </section>
-        <ul class="social-links">
-            <li>
-                <a href="#" aria-label="Telegram">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="#" aria-label="Instagram">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
-                </a>
-            </li>
-        </ul>
-
         <div style="font-size: 0.9rem; color: #6b7280;">
             <p>Контакти: +380 00 000 00 00 | info@PotuzhnoShop.com</p>
             <p>&copy; 2026 PotuzhnoShop. Всі права захищені.</p>
@@ -164,7 +162,9 @@
         <div class="modal-window">
             <div class="modal-header">
                 <h2>Ваш Кошик</h2>
-                <button class="close-btn" id="closeCartBtn" aria-label="Закрити кошик">&times;</button>
+                <button class="close-btn" id="closeCartBtn" aria-label="Закрити кошик">
+                    <i data-lucide="x" class="ui-icon"></i>
+                </button>
             </div>
 
             <div class="cart-items" id="cartItemsContainer">
@@ -176,66 +176,68 @@
 
                 <form id="checkoutOrderForm" novalidate style="margin-top: 15px; text-align: left; width: 100%;">
                     <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="clientName" style="display: block; margin-bottom: 4px;">ПІБ покупця:</label>
-                        <input type="text" id="clientName" name="clientName" placeholder="Коваленко Олександр Сергійович" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <label for="clientName">ПІБ покупця:</label>
+                        <input type="text" id="clientName" name="clientName" required style="width: 100%; padding: 8px;">
                         <span class="input-error" id="nameError" style="color: red; font-size: 13px;"></span>
                     </div>
-
                     <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="clientPhone" style="display: block; margin-bottom: 4px;">Номер телефону (+380...):</label>
-                        <input type="tel" id="clientPhone" name="clientPhone" placeholder="+38 (097) 123-45-67" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <label for="clientPhone">Номер телефону (+380...):</label>
+                        <input type="tel" id="clientPhone" name="clientPhone" required style="width: 100%; padding: 8px;">
                         <span class="input-error" id="phoneError" style="color: red; font-size: 13px;"></span>
                     </div>
-
                     <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="clientEmail" style="display: block; margin-bottom: 4px;">Електронна пошта:</label>
-                        <input type="email" id="clientEmail" name="clientEmail" placeholder="olexandr@example.com" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <label for="clientEmail">Електронна пошта:</label>
+                        <input type="email" id="clientEmail" name="clientEmail" required style="width: 100%; padding: 8px;">
                         <span class="input-error" id="emailError" style="color: red; font-size: 13px;"></span>
                     </div>
-
                     <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="deliveryCity" style="display: block; margin-bottom: 4px;">Місто доставки:</label>
-                        <input type="text" id="deliveryCity" name="delivery_city" placeholder="Київ" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <label for="deliveryCity">Місто доставки:</label>
+                        <input type="text" id="deliveryCity" name="delivery_city" style="width: 100%; padding: 8px;">
                     </div>
-
                     <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="deliveryBranch" style="display: block; margin-bottom: 4px;">Номер відділення:</label>
-                        <input type="number" id="deliveryBranch" name="delivery_branch" min="1" placeholder="12" style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <label for="deliveryBranch">Номер відділення:</label>
+                        <input type="number" id="deliveryBranch" name="delivery_branch" min="1" style="width: 100%; padding: 8px;">
                     </div>
-
                     <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="paymentType" style="display: block; margin-bottom: 4px;">Спосіб оплати:</label>
-                        <select id="paymentType" name="payment_type" style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <label for="paymentType">Спосіб оплати:</label>
+                        <select id="paymentType" name="payment_type" style="width: 100%; padding: 8px;">
                             <option value="card_online">Карткою онлайн</option>
                             <option value="cash_on_delivery">Оплата при отриманні</option>
                             <option value="apple_pay">Apple Pay</option>
                         </select>
                     </div>
-
                     <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="orderComment" style="display: block; margin-bottom: 4px;">Коментар до замовлення:</label>
-                        <textarea id="orderComment" name="order_comment" rows="2" placeholder="Необов'язково" style="width: 100%; padding: 8px; box-sizing: border-box;"></textarea>
+                        <label for="orderComment">Коментар до замовлення:</label>
+                        <textarea id="orderComment" name="order_comment" rows="2" style="width: 100%; padding: 8px;"></textarea>
                     </div>
-
                     <div class="form-row" style="margin-bottom: 16px;">
-                        <label for="orderPromo" style="display: block; margin-bottom: 4px;">Промокод (якщо є):</label>
-                        <input type="text" id="orderPromo" name="orderPromo" placeholder="Введіть SALE10 для знижки 10%" style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <label for="orderPromo">Промокод:</label>
+                        <input type="text" id="orderPromo" name="orderPromo" style="width: 100%; padding: 8px;">
                     </div>
-
                     <button type="submit" id="btnPlaceOrder" style="width: 100%; padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
-                        Підтвердити замовлення
+                        <i data-lucide="check-circle" class="ui-icon"></i>
+                        <span>Підтвердити замовлення</span>
                     </button>
                 </form>
 
                 <details class="dto-preview-box">
                     <summary>Попередній перегляд DTO для бекенда (JSON)</summary>
                     <pre id="dtoPreviewOutput" class="dto-preview-code">Оформіть замовлення, щоб побачити DTO...</pre>
+                    <button type="button" id="copyDtoBtn" class="btn" style="margin-top: 8px;">Копіювати JSON DTO</button>
                 </details>
             </div>
         </div>
     </div>
 
+    <!-- ЛР №19: скрипти CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Локальні модулі -->
     <script src="assets/js/orderService.js"></script>
-    <script src="assets/js/main.js" type="module"></script>
+    <script src="assets/scripts/uiPlugins.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>
