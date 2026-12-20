@@ -48,7 +48,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
                 </svg>
 
-                 Кошик (<span class = "cart-counter">0</span>)
+                 Кошик (<span class="cart-counter">0</span>)
             </a>
         </div>
     </header>
@@ -133,7 +133,8 @@
             <p>&copy; 2026 PotuzhnoShop. Всі права захищені.</p>
         </div>
     </footer>
-    <script src ="assets/js/main.js" type="module" ></script>
+    <script src="assets/js/orderService.js"></script>
+    <script src="assets/js/main.js" type="module"></script>
     
  <div class="modal-overlay hidden" id="cartOverlay">
   <!-- Саме вікно кошика по центру -->
@@ -149,37 +150,66 @@
     </div>
 
     <div class="modal-footer">
-  <h3>Разом: $<span id="cartTotalSum">0</span></h3>
+      <h3>Разом: $<span id="cartTotalSum">0</span></h3>
 
-  <form id="checkoutOrderForm" novalidate style="margin-top: 15px; text-align: left; width: 100%;">
-    <div class="form-row" style="margin-bottom: 12px;">
-      <label for="clientName" style="display: block; margin-bottom: 4px;">ПІБ покупця:</label>
-      <input type="text" id="clientName" name="clientName" placeholder="Коваленко Олександр Сергійович" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-      <span class="input-error" id="nameError" style="color: red; font-size: 13px;"></span>
+      <form id="checkoutOrderForm" novalidate style="margin-top: 15px; text-align: left; width: 100%;">
+        <div class="form-row" style="margin-bottom: 12px;">
+          <label for="clientName" style="display: block; margin-bottom: 4px;">ПІБ покупця:</label>
+          <input type="text" id="clientName" name="clientName" placeholder="Коваленко Олександр Сергійович" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+          <span class="input-error" id="nameError" style="color: red; font-size: 13px;"></span>
+        </div>
+
+        <div class="form-row" style="margin-bottom: 12px;">
+          <label for="clientPhone" style="display: block; margin-bottom: 4px;">Номер телефону (+380...):</label>
+          <input type="tel" id="clientPhone" name="clientPhone" placeholder="+38 (097) 123-45-67" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+          <span class="input-error" id="phoneError" style="color: red; font-size: 13px;"></span>
+        </div>
+
+        <div class="form-row" style="margin-bottom: 12px;">
+          <label for="clientEmail" style="display: block; margin-bottom: 4px;">Електронна пошта:</label>
+          <input type="email" id="clientEmail" name="clientEmail" placeholder="olexandr@example.com" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+          <span class="input-error" id="emailError" style="color: red; font-size: 13px;"></span>
+        </div>
+
+        <div class="form-row" style="margin-bottom: 12px;">
+          <label for="deliveryCity" style="display: block; margin-bottom: 4px;">Місто доставки:</label>
+          <input type="text" id="deliveryCity" name="delivery_city" placeholder="Київ" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+        </div>
+
+        <div class="form-row" style="margin-bottom: 12px;">
+          <label for="deliveryBranch" style="display: block; margin-bottom: 4px;">Номер відділення:</label>
+          <input type="number" id="deliveryBranch" name="delivery_branch" min="1" placeholder="12" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        </div>
+
+        <div class="form-row" style="margin-bottom: 12px;">
+          <label for="paymentType" style="display: block; margin-bottom: 4px;">Спосіб оплати:</label>
+          <select id="paymentType" name="payment_type" style="width: 100%; padding: 8px; box-sizing: border-box;">
+            <option value="card_online">Карткою онлайн</option>
+            <option value="cash_on_delivery">Оплата при отриманні</option>
+            <option value="apple_pay">Apple Pay</option>
+          </select>
+        </div>
+
+        <div class="form-row" style="margin-bottom: 12px;">
+          <label for="orderComment" style="display: block; margin-bottom: 4px;">Коментар до замовлення:</label>
+          <textarea id="orderComment" name="order_comment" rows="2" placeholder="Необов'язково" style="width: 100%; padding: 8px; box-sizing: border-box;"></textarea>
+        </div>
+
+        <div class="form-row" style="margin-bottom: 16px;">
+          <label for="orderPromo" style="display: block; margin-bottom: 4px;">Промокод (якщо є):</label>
+          <input type="text" id="orderPromo" name="orderPromo" placeholder="Введіть SALE10 для знижки 10%" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        </div>
+
+        <button type="submit" id="btnPlaceOrder" style="width: 100%; padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
+          Підтвердити замовлення
+        </button>
+      </form>
+
+      <details class="dto-preview-box">
+        <summary>Попередній перегляд DTO для бекенда (JSON)</summary>
+        <pre id="dtoPreviewOutput" class="dto-preview-code">Оформіть замовлення, щоб побачити DTO...</pre>
+      </details>
     </div>
-
-    <div class="form-row" style="margin-bottom: 12px;">
-      <label for="clientPhone" style="display: block; margin-bottom: 4px;">Номер телефону (+380...):</label>
-      <input type="tel" id="clientPhone" name="clientPhone" placeholder="+38 (097) 123-45-67" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-      <span class="input-error" id="phoneError" style="color: red; font-size: 13px;"></span>
-    </div>
-
-    <div class="form-row" style="margin-bottom: 12px;">
-      <label for="clientEmail" style="display: block; margin-bottom: 4px;">Електронна пошта:</label>
-      <input type="email" id="clientEmail" name="clientEmail" placeholder="olexandr@example.com" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-      <span class="input-error" id="emailError" style="color: red; font-size: 13px;"></span>
-    </div>
-
-    <div class="form-row" style="margin-bottom: 16px;">
-      <label for="orderPromo" style="display: block; margin-bottom: 4px;">Промокод (якщо є):</label>
-      <input type="text" id="orderPromo" name="orderPromo" placeholder="Введіть SALE10 для знижки 10%" style="width: 100%; padding: 8px; box-sizing: border-box;">
-    </div>
-
-    <button type="submit" id="btnPlaceOrder" style="width: 100%; padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
-      Підтвердити замовлення
-    </button>
-  </form>
-</div>
   </div>
 </div>   
 </body>
