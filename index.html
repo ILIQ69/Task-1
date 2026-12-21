@@ -117,6 +117,7 @@
                     <div class="spinner"></div>
                     <p>Завантаження товарів...</p>
                 </div>
+<<<<<<< HEAD
 
                 <div class="catalog-toolbar" style="margin: 20px 0;">
                     <div class="search-bar" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
@@ -141,6 +142,39 @@
                     <p id="searchResultCount" style="margin-top: 8px; color: #9ca3af; font-size: 14px;"></p>
                 </div>
 
+=======
+                <section class="catalog-toolbar" aria-label="Фільтри каталогу">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="toolbar-control"
+                        placeholder="Пошук за назвою товару..."
+                        maxlength="50"
+                        autocomplete="off"
+                    >
+
+                    <select id="categorySelect" class="toolbar-control" aria-label="Категорія">
+                        <option value="all">Усі категорії</option>
+                    </select>
+
+                    <select id="sortSelect" class="toolbar-control" aria-label="Сортування">
+                        <option value="default">За замовчуванням</option>
+                        <option value="price_asc">Ціна: від дешевих до дорогих</option>
+                        <option value="price_desc">Ціна: від дорогих до дешевих</option>
+                        <option value="title_asc">Назва: А → Я</option>
+                        <option value="rating_desc">Рейтинг: найкращі спочатку</option>
+                    </select>
+
+                    <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Скинути</button>
+                    <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Поділитися</button>
+                </section>
+
+                <p id="catalogInfo" class="catalog-info" aria-live="polite"></p>
+
+                <div class="products-grid"></div>
+
+                <nav id="pagination" class="pagination" aria-label="Сторінки каталогу"></nav>
+>>>>>>> d5b17f0e323a09e6e1a7274ebe5f134058b149b7
                 <div class="products-grid"></div>
 
                 <div class="favorites-zone" id="favoritesZone">
