@@ -64,7 +64,7 @@
         </aside>
 
         <div class="content-area">
-            <section class="hero" style="margin-bottom: 32px;" data-aos="fade-up">
+            <section class="hero" style="margin-bottom: 32px;">
                 <div class="hero-content">
                     <h2>Твоя потужна техніка тут</h2>
                     <p>Найкращі потужні гаджети за потужними цінами</p>
@@ -73,7 +73,7 @@
             </section>
 
             <!-- ЛР №19: промо-слайдер Swiper -->
-            <section class="promo-section" data-aos="fade-down">
+            <section class="promo-section">
                 <div class="section-header">
                     <h2>Хіти продажів та акції</h2>
                 </div>
@@ -113,69 +113,47 @@
             <section id="shop" class="catalog">
                 <h2 style="text-align: center; margin-bottom: 30px;">Популярні товари</h2>
 
-                <div class="loader-container" id="loader">
+                <div class="loader-container hidden" id="loader">
                     <div class="spinner"></div>
                     <p>Завантаження товарів...</p>
                 </div>
-<<<<<<< HEAD
 
-                <div class="catalog-toolbar" style="margin: 20px 0;">
+                <section class="catalog-toolbar" aria-label="Фільтри каталогу" style="margin: 20px 0;">
                     <div class="search-bar" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                        <input type="text" id="searchInput" placeholder="Пошук за назвою товару..." style="padding: 10px 12px; flex: 1 1 320px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;">
-                        <select id="categoryFilter" aria-label="Фільтр за категорією" style="padding: 10px 12px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;">
+                        <input
+                            type="search"
+                            id="searchInput"
+                            class="toolbar-control"
+                            placeholder="Пошук за назвою товару..."
+                            maxlength="50"
+                            autocomplete="off"
+                            style="padding: 10px 12px; flex: 1 1 320px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;"
+                        >
+                        <select id="categorySelect" class="toolbar-control" aria-label="Категорія" style="padding: 10px 12px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;">
                             <option value="all">Усі категорії</option>
                         </select>
-                        <select id="sortSelect" aria-label="Сортування товарів" style="padding: 10px 12px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;">
+                        <select id="sortSelect" class="toolbar-control" aria-label="Сортування" style="padding: 10px 12px; border: 1px solid var(--border-color, #444); border-radius: 6px; background: var(--bg-primary, transparent); color: inherit;">
                             <option value="default">За замовчуванням</option>
-                            <option value="price-asc">Ціна: від дешевших</option>
-                            <option value="price-desc">Ціна: від дорожчих</option>
+                            <option value="price_asc">Ціна: від дешевих до дорогих</option>
+                            <option value="price_desc">Ціна: від дорогих до дешевих</option>
+                            <option value="title_asc">Назва: А → Я</option>
+                            <option value="rating_desc">Рейтинг: найкращі спочатку</option>
                         </select>
                         <button type="button" id="resetFiltersBtn" class="btn">
                             <i data-lucide="trash-2" class="ui-icon"></i>
                             <span>Скинути</span>
                         </button>
-                        <button type="button" id="shareCatalogBtn" class="btn">
+                        <button type="button" id="shareLinkBtn" class="btn">
                             <i data-lucide="share-2" class="ui-icon"></i>
                             <span>Поділитися</span>
                         </button>
                     </div>
-                    <p id="searchResultCount" style="margin-top: 8px; color: #9ca3af; font-size: 14px;"></p>
-                </div>
-
-=======
-                <section class="catalog-toolbar" aria-label="Фільтри каталогу">
-                    <input
-                        type="search"
-                        id="searchInput"
-                        class="toolbar-control"
-                        placeholder="Пошук за назвою товару..."
-                        maxlength="50"
-                        autocomplete="off"
-                    >
-
-                    <select id="categorySelect" class="toolbar-control" aria-label="Категорія">
-                        <option value="all">Усі категорії</option>
-                    </select>
-
-                    <select id="sortSelect" class="toolbar-control" aria-label="Сортування">
-                        <option value="default">За замовчуванням</option>
-                        <option value="price_asc">Ціна: від дешевих до дорогих</option>
-                        <option value="price_desc">Ціна: від дорогих до дешевих</option>
-                        <option value="title_asc">Назва: А → Я</option>
-                        <option value="rating_desc">Рейтинг: найкращі спочатку</option>
-                    </select>
-
-                    <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Скинути</button>
-                    <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Поділитися</button>
+                    <p id="catalogInfo" class="catalog-info" aria-live="polite" style="margin-top: 8px; color: #9ca3af; font-size: 14px;"></p>
                 </section>
-
-                <p id="catalogInfo" class="catalog-info" aria-live="polite"></p>
 
                 <div class="products-grid"></div>
 
                 <nav id="pagination" class="pagination" aria-label="Сторінки каталогу"></nav>
->>>>>>> d5b17f0e323a09e6e1a7274ebe5f134058b149b7
-                <div class="products-grid"></div>
 
                 <div class="favorites-zone" id="favoritesZone">
                     <i data-lucide="heart" class="ui-icon"></i>
